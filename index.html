@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Konka Technologies — Studio Logiciel | Applications Web & Mobiles</title>
+  <meta name="description" content="Konka Technologies est un studio logiciel indépendant spécialisé dans la conception et le développement d'applications web et mobiles performantes : Jobs Tracker, Calories Tracker, TwoFolds, OnTime Pro et Ma Dose." />
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Inter & Space Grotesk -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- Tailwind Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          colors: {
+            brand: {
+              dark: '#090D16',
+              card: '#111827',
+              border: '#1F2937',
+              blue: '#2563EB',
+              teal: '#0D9488',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-slate-950 text-slate-100 font-sans antialiased selection:bg-blue-600 selection:text-white overflow-x-hidden">
+
+  <!-- =====================================================================
+       NAVIGATION BAR
+  ====================================================================== -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+      <!-- Brand Logo -->
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center shadow-lg shadow-blue-600/20 group-hover:scale-105 transition-transform">
+          <span class="font-display font-bold text-white text-xl tracking-tighter">K</span>
+        </div>
+        <div class="flex flex-col">
+          <span class="font-display font-bold text-lg text-white leading-none tracking-tight">Konka Technologies</span>
+          <span class="text-[11px] font-medium uppercase tracking-widest text-blue-400 mt-1">Studio Logiciel</span>
+        </div>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#studio" class="hover:text-white transition-colors">Le Studio</a>
+        <a href="#logiciels" class="hover:text-white transition-colors">Nos Logiciels</a>
+        <a href="#architecture" class="hover:text-white transition-colors">Savoir-Faire</a>
+        <a href="#contact" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold transition-all shadow-lg shadow-blue-600/25">
+          Nous contacter
+        </a>
+      </nav>
+
+      <!-- Mobile Menu Button -->
+      <button id="mobile-menu-btn" aria-label="Ouvrir le menu" class="md:hidden p-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-300 hover:text-white">
+        <i class="fa-solid fa-bars text-lg"></i>
+      </button>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div id="mobile-menu" class="hidden md:hidden bg-slate-900 border-b border-slate-800 px-4 pt-3 pb-6 space-y-3">
+      <a href="#studio" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Le Studio</a>
+      <a href="#logiciels" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Nos Logiciels</a>
+      <a href="#architecture" class="block px-4 py-3 rounded-xl text-slate-200 hover:bg-slate-800 font-medium">Savoir-Faire</a>
+      <a href="#contact" class="block px-4 py-3 rounded-xl bg-blue-600 text-white font-semibold text-center">Nous contacter</a>
+    </div>
+  </header>
+
+  <!-- =====================================================================
+       HERO SECTION
+  ====================================================================== -->
+  <section id="top" class="relative pt-32 pb-20 sm:pt-40 sm:pb-28 lg:pt-48 lg:pb-36 overflow-hidden">
+    <!-- Ambient Background Glow -->
+    <div class="absolute top-20 left-1/2 -translate-x-1/2 w-[600px] sm:w-[900px] h-[400px] bg-gradient-to-tr from-blue-600/20 via-teal-500/10 to-transparent rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <!-- Studio Pill Badge -->
+      <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-slate-900/90 border border-slate-800 text-xs sm:text-sm font-medium text-blue-400 mb-8 shadow-sm">
+        <span class="w-2 h-2 rounded-full bg-teal-400 animate-pulse"></span>
+        Studio Logiciel Indépendant • Web & Mobile
+      </div>
+
+      <!-- Main Headline -->
+      <h1 class="font-display font-bold text-4xl sm:text-6xl lg:text-7xl text-white tracking-tight max-w-4xl mx-auto leading-[1.1]">
+        Nous concevons des logiciels <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-400 via-blue-500 to-teal-400">utiles, rapides et pérennes.</span>
+      </h1>
+
+      <!-- Subtitle -->
+      <p class="mt-6 sm:mt-8 text-base sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed">
+        Chez <strong class="text-slate-200 font-semibold">Konka Technologies</strong>, nous imaginons, développons et opérons nos propres applications web et mobiles pour simplifier la carrière, la santé, l'organisation personnelle et la gestion d'entreprise.
+      </p>
+
+      <!-- CTA Buttons -->
+      <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+        <a href="#logiciels" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-base transition-all shadow-xl shadow-blue-600/25 flex items-center justify-center gap-2">
+          Découvrir nos 5 applications
+          <i class="fa-solid fa-arrow-down text-sm"></i>
+        </a>
+        <a href="#studio" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold text-base transition-all flex items-center justify-center gap-2">
+          Notre vision du studio
+        </a>
+      </div>
+
+      <!-- Key Metrics Strip -->
+      <div class="mt-20 pt-10 border-t border-slate-800/80 grid grid-cols-2 lg:grid-cols-4 gap-8 max-w-4xl mx-auto">
+        <div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-white">5</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Logiciels propriétaires</div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-blue-400">Web & Mobile</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Écosystème unifié</div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-teal-400">100%</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Ingénierie sur mesure</div>
+        </div>
+        <div>
+          <div class="font-display font-bold text-3xl sm:text-4xl text-white">24/7</div>
+          <div class="text-xs sm:text-sm text-slate-400 mt-1">Architecture Cloud haute dispo</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 1: LE STUDIO LOGICIEL
+  ====================================================================== -->
+  <section id="studio" class="py-20 sm:py-28 bg-slate-900/40 border-y border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-center">
+        <!-- Left Column -->
+        <div class="lg:col-span-6 space-y-6">
+          <div class="text-xs font-bold uppercase tracking-widest text-teal-400">Identité & Philosophie</div>
+          <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+            Un studio logiciel axé sur l'exécution et la clarté d'usage.
+          </h2>
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+            Contrairement aux agences traditionnelles, <span class="text-slate-200 font-medium">Konka Technologies</span> fonctionne comme un atelier de produits numériques. Chaque logiciel naît d'un problème concret observé sur le terrain — qu'il s'agisse de suivre une recherche d'emploi complexe, d'équilibrer son alimentation ou de piloter les horaires d'une équipe.
+          </p>
+          <p class="text-slate-400 text-base sm:text-lg leading-relaxed">
+            Nous maîtrisons l'intégralité de la chaîne de valeur : design d'interfaces épurées, développement mobile natif, plateformes web réactives et APIs robustes.
+          </p>
+        </div>
+
+        <!-- Right Column: 3 Pillars -->
+        <div class="lg:col-span-6 grid sm:grid-cols-2 gap-5">
+          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-blue-600/15 text-blue-400 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-compass-drafting text-xl"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Design sans friction</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Des parcours utilisateurs directs, lisibles sur mobile comme sur ordinateur, pensés pour l'efficacité quotidienne.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-teal-500/50 transition-colors">
+            <div class="w-12 h-12 rounded-xl bg-teal-600/15 text-teal-400 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-microchip text-xl"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg text-white mb-2">Ingénierie Full-Stack</h3>
+            <p class="text-sm text-slate-400 leading-relaxed">
+              Des backends sécurisés et rapides alimentant simultanément nos applications mobiles et nos portails web.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 hover:border-blue-500/50 transition-colors sm:col-span-2">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+              <div class="w-12 h-12 shrink-0 rounded-xl bg-indigo-600/15 text-indigo-400 flex items-center justify-center">
+                <i class="fa-solid fa-rocket text-xl"></i>
+              </div>
+              <div>
+                <h3 class="font-display font-bold text-lg text-white mb-1">Itération continue</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">
+                  Nos 5 produits évoluent en continu grâce aux retours réels de leurs utilisateurs et à une architecture modulaire pensée pour durer.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 2: PORTEFEUILLE DES 5 LOGICIELS
+  ====================================================================== -->
+  <section id="logiciels" class="py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <!-- Section Header -->
+      <div class="max-w-3xl mb-16">
+        <div class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-3">Portefeuille Applicatif</div>
+        <h2 class="font-display font-bold text-3xl sm:text-5xl text-white tracking-tight">
+          Nos 5 logiciels en production
+        </h2>
+        <p class="mt-4 text-slate-400 text-base sm:text-lg">
+          Un écosystème d'applications spécialisées couvrant la carrière, la nutrition, la productivité collaborative, la gestion du temps professionnel et le suivi médical.
+        </p>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="flex flex-wrap gap-2 mb-10" id="filter-container">
+        <button data-filter="all" class="filter-btn active px-4 py-2.5 rounded-xl text-sm font-semibold bg-blue-600 text-white transition-all">
+          Tous les logiciels (5)
+        </button>
+        <button data-filter="sante" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">
+          Santé & Bien-être (2)
+        </button>
+        <button data-filter="productivite" class="filter-btn px-4 py-2.5 rounded-xl text-sm font-semibold bg-slate-900 text-slate-300 border border-slate-800 hover:border-slate-700 transition-all">
+          Carrière & Productivité (3)
+        </button>
+      </div>
+
+      <!-- Apps Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+
+        <!-- 1. JOBS TRACKER -->
+        <article data-category="productivite" class="app-card group flex flex-col justify-between p-7 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-blue-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-blue-600/15 border border-blue-500/20 text-blue-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-briefcase"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-blue-500/10 text-blue-400 border border-blue-500/20">
+                Carrière & Recrutement
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs font-mono text-slate-500">01.</span>
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-blue-400 transition-colors">
+                Jobs Tracker
+              </h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Plateforme centralisée de pilotage de recherche d'emploi. Organisez chaque candidature, suivez l'avancement des entretiens et ne manquez aucune relance stratégique.
+            </p>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-blue-400 text-xs"></i>
+                Pipeline visuel des candidatures et statuts
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-blue-400 text-xs"></i>
+                Historique des échanges et contacts recruteurs
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-blue-400 text-xs"></i>
+                Rappels d'entretiens et statistiques de conversion
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <i class="fa-solid fa-globe"></i> Web App
+            </span>
+            <a href="https://jobs-tracker.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-blue-400 hover:text-blue-300 transition-colors">
+              Lancer l'application
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 2. CALORIES TRACKER -->
+        <article data-category="sante" class="app-card group flex flex-col justify-between p-7 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-teal-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-teal-600/15 border border-teal-500/20 text-teal-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-apple-whole"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-teal-500/10 text-teal-400 border border-teal-500/20">
+                Santé & Nutrition
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs font-mono text-slate-500">02.</span>
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-teal-400 transition-colors">
+                Calories Tracker
+              </h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Application intelligente de suivi nutritionnel et calorique. Enregistrez vos repas en quelques secondes et maîtrisez vos macronutriments au quotidien.
+            </p>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-teal-400 text-xs"></i>
+                Calcul dynamique des calories et macronutriments
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-teal-400 text-xs"></i>
+                Journal alimentaire rapide et objectifs sur mesure
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-teal-400 text-xs"></i>
+                Synchronisation fluide entre mobile et web
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <i class="fa-solid fa-mobile-screen"></i> Mobile & Web
+            </span>
+            <a href="https://calories-tracker.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-teal-400 hover:text-teal-300 transition-colors">
+              Lancer l'application
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 3. TWOFOLDS -->
+        <article data-category="productivite" class="app-card group flex flex-col justify-between p-7 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-indigo-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-indigo-600/15 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-layer-group"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
+                Organisation & Duo
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs font-mono text-slate-500">03.</span>
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-indigo-400 transition-colors">
+                TwoFolds
+              </h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Espace d'organisation collaborative conçu pour structurer les projets, listes partagées et objectifs communs avec clarté et synchronisation instantanée.
+            </p>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-indigo-400 text-xs"></i>
+                Espaces partagés en temps réel à deux ou en équipe
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-indigo-400 text-xs"></i>
+                Double vue organisationnelle claire et sans bruit
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-indigo-400 text-xs"></i>
+                Accessible instantanément sur mobile et navigateur
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <i class="fa-solid fa-mobile-screen"></i> Mobile & Web
+            </span>
+            <a href="https://twofolds.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-indigo-400 hover:text-indigo-300 transition-colors">
+              Lancer l'application
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 4. ONTIME PRO -->
+        <article data-category="productivite" class="app-card group flex flex-col justify-between p-7 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-amber-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl">
+          <div>
+            <div class="flex items-center justify-between gap-4 mb-6">
+              <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/20 text-amber-400 flex items-center justify-center text-2xl">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+              <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-500/10 text-amber-400 border border-amber-500/20">
+                Entreprise & Temps
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 mb-2">
+              <span class="text-xs font-mono text-slate-500">04.</span>
+              <h3 class="font-display font-bold text-2xl text-white group-hover:text-amber-400 transition-colors">
+                OnTime Pro
+              </h3>
+            </div>
+
+            <p class="text-slate-400 text-sm leading-relaxed mb-6">
+              Solution professionnelle de gestion des horaires, de pointage et de suivi du temps opérationnel pour les équipes exigeantes et les organisations modernes.
+            </p>
+
+            <ul class="space-y-2.5 text-xs sm:text-sm text-slate-300 mb-8">
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                Suivi fiable des présences, horaires et créneaux
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                Tableaux de bord analytiques pour managers
+              </li>
+              <li class="flex items-center gap-2.5">
+                <i class="fa-solid fa-check text-amber-400 text-xs"></i>
+                Application mobile terrain + console web admin
+              </li>
+            </ul>
+          </div>
+
+          <div class="pt-5 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <i class="fa-solid fa-building"></i> B2B • Mobile & Web
+            </span>
+            <a href="https://ontime-pro.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-semibold text-amber-400 hover:text-amber-300 transition-colors">
+              Lancer l'application
+              <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+        <!-- 5. MA DOSE -->
+        <article data-category="sante" class="app-card group flex flex-col justify-between p-7 rounded-2xl bg-slate-900/90 border border-slate-800 hover:border-rose-500/60 transition-all duration-300 hover:-translate-y-1 shadow-xl md:col-span-2 lg:col-span-2">
+          <div class="grid lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-7">
+              <div class="flex items-center gap-3 mb-6">
+                <div class="w-14 h-14 rounded-2xl bg-rose-500/15 border border-rose-500/20 text-rose-400 flex items-center justify-center text-2xl">
+                  <i class="fa-solid fa-capsules"></i>
+                </div>
+                <span class="px-3 py-1 rounded-full text-xs font-semibold bg-rose-500/10 text-rose-400 border border-rose-500/20">
+                  Santé & Observance Médicale
+                </span>
+              </div>
+
+              <div class="flex items-center gap-2 mb-2">
+                <span class="text-xs font-mono text-slate-500">05.</span>
+                <h3 class="font-display font-bold text-2xl text-white group-hover:text-rose-400 transition-colors">
+                  Ma Dose
+                </h3>
+              </div>
+
+              <p class="text-slate-400 text-sm leading-relaxed mb-6">
+                Assistant mobile de suivi des traitements et de posologie. Ma Dose sécurise l'observance thérapeutique grâce à des rappels ponctuels et un historique médical clair pour les patients et leurs proches.
+              </p>
+
+              <ul class="grid sm:grid-cols-2 gap-2.5 text-xs sm:text-sm text-slate-300">
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-rose-400 text-xs"></i>
+                  Alertes intelligentes de prise
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-rose-400 text-xs"></i>
+                  Gestion multi-traitements
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-rose-400 text-xs"></i>
+                  Journal d'observance exportable
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <i class="fa-solid fa-check text-rose-400 text-xs"></i>
+                  Interface accessible et rassurante
+                </li>
+              </ul>
+            </div>
+
+            <!-- Visual Mini-Card inside Ma Dose -->
+            <div class="lg:col-span-5 bg-slate-950/80 border border-slate-800 rounded-2xl p-5 space-y-3">
+              <div class="flex items-center justify-between text-xs text-slate-400 pb-2 border-b border-slate-800">
+                <span>Rappels du jour</span>
+                <span class="text-rose-400 font-semibold">100% à jour</span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800/80">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-rose-500/15 text-rose-400 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-pills"></i>
+                  </span>
+                  <div>
+                    <div class="text-xs font-semibold text-white">Traitement Matin</div>
+                    <div class="text-[11px] text-slate-400">08:00 • 1 comprimé</div>
+                  </div>
+                </div>
+                <span class="text-teal-400 text-xs"><i class="fa-solid fa-circle-check"></i></span>
+              </div>
+              <div class="flex items-center justify-between p-3 rounded-xl bg-slate-900 border border-slate-800/80">
+                <div class="flex items-center gap-3">
+                  <span class="w-8 h-8 rounded-lg bg-blue-500/15 text-blue-400 flex items-center justify-center text-xs">
+                    <i class="fa-solid fa-clock"></i>
+                  </span>
+                  <div>
+                    <div class="text-xs font-semibold text-white">Traitement Soir</div>
+                    <div class="text-[11px] text-slate-400">20:00 • Programmé</div>
+                  </div>
+                </div>
+                <span class="text-slate-500 text-xs"><i class="fa-regular fa-bell"></i></span>
+              </div>
+            </div>
+          </div>
+
+          <div class="mt-6 pt-5 border-t border-slate-800/80 flex items-center justify-between">
+            <span class="text-xs font-medium text-slate-500 flex items-center gap-1.5">
+              <i class="fa-solid fa-mobile-screen-button"></i> Application Mobile Android
+            </span>
+            <a href="#contact" class="inline-flex items-center gap-2 text-sm font-semibold text-rose-400 hover:text-rose-300 transition-colors">
+              Demander un accès / Démo
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 3: SAVOIR-FAIRE & ARCHITECTURE
+  ====================================================================== -->
+  <section id="architecture" class="py-20 sm:py-28 bg-slate-900/40 border-y border-slate-800/60">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <div class="text-xs font-bold uppercase tracking-widest text-teal-400 mb-3">Ingénierie & Stack</div>
+        <h2 class="font-display font-bold text-3xl sm:text-4xl text-white">
+          Une base technique moderne et éprouvée
+        </h2>
+        <p class="mt-4 text-slate-400 text-base">
+          Chaque produit Konka Technologies repose sur une architecture découplée garantissant rapidité, sécurité des données et évolutivité.
+        </p>
+      </div>
+
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800">
+          <i class="fa-brands fa-android text-2xl text-teal-400 mb-4"></i>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Mobile Natif</h3>
+          <p class="text-sm text-slate-400">
+            Applications Android fluides, réactives et optimisées pour un usage quotidien même avec une connectivité variable.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800">
+          <i class="fa-solid fa-window-maximize text-2xl text-blue-400 mb-4"></i>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Web Moderne</h3>
+          <p class="text-sm text-slate-400">
+            Interfaces web responsives et ultra-rapides déployées sur le réseau mondial Edge pour une latence minimale.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800">
+          <i class="fa-solid fa-server text-2xl text-indigo-400 mb-4"></i>
+          <h3 class="font-display font-bold text-lg text-white mb-2">APIs & Données</h3>
+          <p class="text-sm text-slate-400">
+            Services REST performants, authentification sécurisée et bases de données relationnelles hautement disponibles.
+          </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800">
+          <i class="fa-solid fa-shield-halved text-2xl text-amber-400 mb-4"></i>
+          <h3 class="font-display font-bold text-lg text-white mb-2">Confidentialité</h3>
+          <p class="text-sm text-slate-400">
+            Chiffrement systématique HTTPS/TLS et protection stricte des données personnelles et de santé de nos utilisateurs.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       SECTION 4: CONTACT & PARTENARIATS
+  ====================================================================== -->
+  <section id="contact" class="py-24 sm:py-32">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/40 border border-slate-800 p-8 sm:p-12 lg:p-16 shadow-2xl">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+          <div class="lg:col-span-6 space-y-5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-500/10 border border-blue-500/20 text-xs font-semibold text-blue-400">
+              Contact & Collaborations
+            </div>
+            <h2 class="font-display font-bold text-3xl sm:text-4xl text-white leading-tight">
+              Échangeons autour de nos logiciels ou d'un projet.
+            </h2>
+            <p class="text-slate-400 text-base leading-relaxed">
+              Une question sur <strong class="text-slate-200">OnTime Pro</strong>, un retour d'expérience sur <strong class="text-slate-200">Calories Tracker</strong> ou une opportunité de partenariat avec le studio ? Écrivez-nous directement.
+            </p>
+
+            <div class="pt-4 space-y-3 text-sm text-slate-300">
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-blue-400">
+                  <i class="fa-solid fa-globe"></i>
+                </div>
+                <span>konkatechnologies.com • konkatechnologies.app</span>
+              </div>
+              <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-lg bg-slate-800 flex items-center justify-center text-teal-400">
+                  <i class="fa-brands fa-github"></i>
+                </div>
+                <span>github.com/konkatechnologies</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Interactive Contact Form (Static-friendly for GitHub Pages / Vercel) -->
+          <div class="lg:col-span-6">
+            <form id="contact-form" class="space-y-4 bg-slate-950/70 p-6 sm:p-8 rounded-2xl border border-slate-800">
+              <div>
+                <label for="name" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Nom complet</label>
+                <input type="text" id="name" required placeholder="Ex. Jean Dupont" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm" />
+              </div>
+
+              <div>
+                <label for="email" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Adresse e-mail</label>
+                <input type="email" id="email" required placeholder="vous@exemple.com" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm" />
+              </div>
+
+              <div>
+                <label for="subject" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Sujet concerné</label>
+                <select id="subject" class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white focus:outline-none focus:border-blue-500 text-sm">
+                  <option value="Partenariat / Studio">Partenariat avec Konka Technologies</option>
+                  <option value="Jobs Tracker">Jobs Tracker</option>
+                  <option value="Calories Tracker">Calories Tracker</option>
+                  <option value="TwoFolds">TwoFolds</option>
+                  <option value="OnTime Pro">OnTime Pro (Entreprise)</option>
+                  <option value="Ma Dose">Ma Dose</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="message" class="block text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2">Message</label>
+                <textarea id="message" rows="3" required placeholder="Décrivez votre besoin..." class="w-full px-4 py-3 rounded-xl bg-slate-900 border border-slate-800 text-white placeholder-slate-500 focus:outline-none focus:border-blue-500 text-sm"></textarea>
+              </div>
+
+              <button type="submit" class="w-full py-3.5 px-6 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-semibold text-sm transition-all shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2">
+                <span>Envoyer le message</span>
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+              </button>
+
+              <!-- Confirmation Banner (replaces alert) -->
+              <div id="form-feedback" class="hidden p-3.5 rounded-xl bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs leading-relaxed">
+                Merci ! Votre message a bien été préparé pour <strong>Konka Technologies</strong>. Nous vous répondrons dans les plus brefs délais.
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- =====================================================================
+       FOOTER
+  ====================================================================== -->
+  <footer class="border-t border-slate-800/80 bg-slate-950 py-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-teal-500 flex items-center justify-center font-display font-bold text-white text-sm">
+          K
+        </div>
+        <span class="font-display font-semibold text-white text-sm">Konka Technologies</span>
+        <span class="text-slate-600 text-xs">• Studio Logiciel</span>
+      </div>
+
+      <div class="flex flex-wrap justify-center gap-6 text-xs text-slate-400">
+        <a href="https://jobs-tracker.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Jobs Tracker</a>
+        <a href="https://calories-tracker.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">Calories Tracker</a>
+        <a href="https://twofolds.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">TwoFolds</a>
+        <a href="https://ontime-pro.konkatechnologies.app" target="_blank" rel="noopener noreferrer" class="hover:text-white transition-colors">OnTime Pro</a>
+        <a href="#logiciels" class="hover:text-white transition-colors">Ma Dose</a>
+      </div>
+
+      <p class="text-xs text-slate-500">
+        &copy; <span id="year"></span> Konka Technologies. Tous droits réservés.
+      </p>
+    </div>
+  </footer>
+
+  <!-- =====================================================================
+       INTERACTIVITY SCRIPT
+  ====================================================================== -->
+  <script>
+    // Dynamic Copyright Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Toggle
+    const mobileBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    mobileBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    // Close mobile menu when clicking a link
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // Portfolio Category Filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const appCards = document.querySelectorAll('.app-card');
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const filter = btn.getAttribute('data-filter');
+
+        // Update active button styling
+        filterButtons.forEach(b => {
+          b.classList.remove('bg-blue-600', 'text-white');
+          b.classList.add('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        });
+        btn.classList.remove('bg-slate-900', 'text-slate-300', 'border', 'border-slate-800');
+        btn.classList.add('bg-blue-600', 'text-white');
+
+        // Show / Hide matching cards
+        appCards.forEach(card => {
+          const category = card.getAttribute('data-category');
+          if (filter === 'all' || category === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // Contact Form Submission Feedback (Static Hosting Compatible)
+    const contactForm = document.getElementById('contact-form');
+    const formFeedback = document.getElementById('form-feedback');
+
+    contactForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      formFeedback.classList.remove('hidden');
+      contactForm.reset();
+    });
+  </script>
+</body>
+</html>
